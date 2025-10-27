@@ -1,0 +1,444 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Ayush Kumar Tiwari — Portfolio</title>
+  <link rel="favicon"
+    href="https://images.unsplash.com/photo-1521791055366-0d553872125f?auto=format&fit=crop&w=2000&q=80">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --accent: #00bfff;
+      --bg: #060b1b;
+      --card: rgba(255, 255, 255, 0.05);
+      --muted: #b0b9c6;
+      --light: #f1f5f9;
+    }
+
+    * {
+      box-sizing: border-box;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(180deg, #060b1b 0%, #091028 100%), url('https://images.unsplash.com/photo-1521791055366-0d553872125f?auto=format&fit=crop&w=2000&q=80');
+      background-size: cover;
+      background-attachment: fixed;
+      color: var(--light);
+      line-height: 1.6;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      background: rgba(10, 15, 25, 0.85);
+      backdrop-filter: blur(10px);
+      padding: 12px 30px;
+      z-index: 100;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    }
+
+    nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .brand {
+      font-weight: 700;
+      font-size: 1.3rem;
+      color: var(--accent);
+    }
+
+    .navlinks a {
+      color: var(--light);
+      text-decoration: none;
+      margin-left: 20px;
+      transition: 0.3s;
+    }
+
+    .navlinks a:hover {
+      color: var(--accent);
+    }
+
+    .hero {
+      display: grid;
+      grid-template-columns: 1fr 300px;
+      align-items: center;
+      gap: 40px;
+      max-width: 1100px;
+      margin: 100px auto;
+      padding: 0 30px;
+    }
+
+    .hero h1 {
+      font-size: 2.5rem;
+      margin-bottom: 10px;
+    }
+
+    .hero h2 {
+      color: var(--accent);
+      font-weight: 600;
+      margin-bottom: 20px;
+    }
+
+    .hero p {
+      color: var(--light);
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 10px 20px;
+      border-radius: 8px;
+      text-decoration: none;
+      background: var(--accent);
+      color: #fff;
+      font-weight: 500;
+      transition: 0.3s;
+      margin-right: 12px;
+    }
+
+    .btn:hover {
+      background: #0090cc;
+    }
+
+    .btn-outline {
+      border: 1px solid var(--accent);
+      background: transparent;
+      color: var(--accent);
+    }
+
+    .btn-outline:hover {
+      background: var(--accent);
+      color: #fff;
+    }
+
+    .avatar {
+      width: 240px;
+      height: 240px;
+      border-radius: 50%;
+      background-image: url('https://lh3.googleusercontent.com/a/ACg8ocL1sk0ezbNq7EvHW3r8ohqdD9adq0gfg-Kd7C64FUw4811jAtzt=s576-c-no');
+      background-size: cover;
+      background-position: center;
+      border: 3px solid var(--accent);
+      box-shadow: 0 0 20px rgba(0, 191, 255, 0.3);
+      margin: auto;
+    }
+
+    section {
+      max-width: 1100px;
+      margin: 60px auto;
+      padding: 0 30px;
+    }
+
+    .card {
+      background: var(--card);
+      padding: 25px;
+      border-radius: 12px;
+      backdrop-filter: blur(8px);
+      box-shadow: 0 0 10px rgba(0, 0, 0, 0.4);
+    }
+
+    h3 {
+      font-size: 1.8rem;
+      border-left: 4px solid var(--accent);
+      padding-left: 12px;
+      margin-bottom: 20px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 24px;
+    }
+
+    .project,
+    .education,
+    .experience,
+    .skill {
+      background: rgba(255, 255, 255, 0.07);
+      padding: 20px;
+      border-radius: 12px;
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+
+    .project:hover,
+    .education:hover,
+    .experience:hover,
+    .skill:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 8px 20px rgba(0, 191, 255, 0.2);
+    }
+
+    .project h4,
+    .education h4,
+    .experience h4,
+    .skill h4 {
+      color: var(--accent);
+      margin-bottom: 10px;
+    }
+
+    .project p,
+    .education p,
+    .experience p,
+    .skill p {
+      color: var(--muted);
+    }
+
+    .progress {
+      height: 8px;
+      background: rgba(255, 255, 255, 0.1);
+      border-radius: 6px;
+      margin-top: 8px;
+    }
+
+    .progress i {
+      display: block;
+      height: 100%;
+      border-radius: 6px;
+      background: var(--accent);
+    }
+
+    .contact-container {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 30px;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .contact-info {
+      flex: 1;
+      min-width: 300px;
+    }
+
+    .contact-info h4 {
+      color: var(--accent);
+    }
+
+    .contact-info a {
+      color: var(--accent);
+    }
+
+    form {
+      flex: 1;
+      min-width: 300px;
+    }
+
+    form input,
+    form textarea {
+      width: 100%;
+      padding: 10px;
+      margin-bottom: 12px;
+      border-radius: 8px;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      background: rgba(255, 255, 255, 0.05);
+      color: var(--light);
+      font-size: 1rem;
+    }
+
+    form button {
+      border: none;
+      cursor: pointer;
+    }
+
+    footer {
+      text-align: center;
+      padding: 40px 20px;
+      color: var(--muted);
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    @media (max-width: 900px) {
+      .hero {
+        grid-template-columns: 1fr;
+        text-align: center;
+      }
+
+      .avatar {
+        margin-top: 20px;
+      }
+
+      .contact-container {
+        flex-direction: column;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <header>
+    <nav>
+      <div class="brand">AYUSH KUMAR TIWARI</div>
+      <div class="navlinks">
+        <a href="#home">Home</a>
+        <a href="#about">About</a>
+        <a href="#education">Education</a>
+        <a href="#skills">Skills</a>
+        <a href="#experience">Experience</a>
+        <a href="#projects">Projects</a>
+        <a href="#contact">Contact</a>
+      </div>
+    </nav>
+  </header>
+
+  <section id="home" class="hero">
+    <div>
+      <h1>Hi, I’m <span style="color:var(--accent)">Ayush Kumar Tiwari</span></h1>
+      <h2>Java Full Stack Developer</h2>
+      <p>I'm a passionate developer trained at JSpiders Bangalore, specializing in Java Full Stack Development. Skilled
+        in Core Java, Spring Boot, React, MySQL, and RESTful APIs. I build efficient, scalable, and user-friendly web
+        applications.</p>
+      <div>
+        <a href="#contact" class="btn">Hire Me</a>
+        <a href="#projects" class="btn btn-outline">View Projects</a>
+      </div>
+    </div>
+    <div class="avatar"></div>
+  </section>
+
+  <section id="about">
+    <h3>About Me</h3>
+    <div class="card">
+      <p>Hi! I'm Ayush Kumar Tiwari, a dedicated Java Full Stack Developer and 4th-year B.Tech student at Babu Banarasi
+        Das University, Lucknow. I specialize in building dynamic, efficient web applications using Java, Spring Boot,
+        and React. My experience includes backend development, API design, and integrating databases with modern
+        front-end frameworks.</p>
+      <p>At JSpiders, I received extensive hands-on training in Core Java, JDBC, Hibernate, Servlets, JSP, and RESTful
+        APIs, combined with modern frontend technologies like HTML, CSS, and React.</p>
+      <p style="color:var(--muted)">📍 Based in Bangalore | 💬 I love solving complex problems, writing clean code, and
+        collaborating on innovative projects.</p>
+    </div>
+  </section>
+
+  <section id="education">
+    <h3>Education & Training</h3>
+    <div class="grid">
+      <div class="education">
+        <h4>🎓 Babu Banarasi Das University, Lucknow</h4>
+        <p><strong>Bachelor of Technology (2021 - 2025)</strong><br>Major: Computer Science and Engineering</p>
+      </div>
+      <div class="education">
+        <h4>🏫 JSpiders Training & Development Center, Bangalore</h4>
+        <p><strong>Java Full Stack Developer Trainee</strong><br>Comprehensive training covering Core Java, Advanced
+          Java, Spring Boot, Hibernate, MySQL, and React development.</p>
+      </div>
+      <div class="education">
+        <h4>📘 Children Garden School, Bhabua</h4>
+        <p><strong>Senior Secondary (2019 - 2021)</strong></p>
+      </div>
+      <div class="education">
+        <h4>📗 DAV Public School, Pusauli, Kaimur</h4>
+        <p><strong>Secondary School (2019)</strong></p>
+      </div>
+    </div>
+  </section>
+
+  <section id="skills">
+    <h3>Technical Skills</h3>
+    <div class="grid">
+      <div class="skill">
+        <h4>Languages</h4>
+        <p>Java, JavaScript, HTML, CSS</p>
+      </div>
+      <div class="skill">
+        <h4>Frameworks & Libraries</h4>
+        <p>Spring, Spring Boot, React</p>
+      </div>
+      <div class="skill">
+        <h4>Databases</h4>
+        <p>MySQL, OracleSQL</p>
+      </div>
+      <div class="skill">
+        <h4>Developer Tools</h4>
+        <p>Git, GitHub, IntelliJ, VS Code</p>
+      </div>
+      <div class="skill">
+        <h4>Technologies</h4>
+        <p>RESTful APIs, JDBC, Hibernate</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="experience">
+    <h3>Work Experience</h3>
+    <div class="grid">
+      <div class="experience">
+        <h4>💻 Java Full Stack Developer Trainee — JSpiders, Bangalore</h4>
+        <p>• Undergoing intensive training in Java Full Stack Development including Core Java, Spring Boot, Hibernate,
+          JDBC, and React.<br>
+          • Built multiple mini-projects applying backend and frontend integration.<br>
+          • Gained practical exposure to version control (Git/GitHub) and API development.</p>
+      </div>
+      <div class="experience">
+        <h4>🌐 Freelance Web Developer</h4>
+        <p>• Designed responsive websites using HTML, CSS, and JavaScript.<br>
+          • Collaborated with clients to create functional and modern UI layouts.<br>
+          • Improved performance and SEO of existing client projects.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="projects">
+    <h3>Featured Projects</h3>
+    <div class="grid">
+      <div class="project">
+        <h4>🎓 Student Management System</h4>
+        <p>Developed a CRUD-based Java application to manage student records using JDBC and MySQL, ensuring efficient
+          database operations and streamlined data management.</p>
+      </div>
+      <div class="project">
+        <h4>🛒 E-commerce Web App</h4>
+        <p>Built full-stack e-commerce application with Spring Boot REST APIs and React frontend. Integrated MySQL
+          database and secure authentication for product management.</p>
+      </div>
+      <div class="project">
+        <h4>💼 Employee Payroll Management System</h4>
+        <p>Engineered a payroll automation system using Java and JDBC, implementing salary calculations, tax deductions,
+          and payslip generation with a user-friendly interface.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <h3>Let's Connect</h3>
+    <div class="card contact-container">
+      <div class="contact-info">
+        <h4>Contact Information</h4>
+        <p>📍 <strong>BTM Layout Stage 2, Bangalore</strong></p>
+        <p>📧 <a href="mailto:ayushktq146@gmail.com">ayushktq146@gmail.com</a></p>
+        <p>📞 +91 7479850700</p>
+        <p>🔗 <a href="https://www.linkedin.com/in/ayush-tiwari09/">LinkedIn</a> | <a
+            href="https://github.com/ayushtiwari2003">GitHub</a></p>
+      </div>
+      <form id="contactForm">
+        <input type="text" name="name" placeholder="Your Name" required />
+        <input type="email" name="email" placeholder="Your Email" required />
+        <textarea name="message" rows="4" placeholder="Your Message" required></textarea>
+        <button type="submit" class="btn">Send Message</button>
+      </form>
+    </div>
+  </section>
+
+  <footer>
+    © 2025 Ayush Kumar Tiwari | Java Full Stack Developer | All rights reserved.
+  </footer>
+
+  <script>
+    document.getElementById('contactForm').addEventListener('submit', function (e) {
+      e.preventDefault();
+      const data = new FormData(this);
+      const subject = encodeURIComponent('Message from ' + data.get('name'));
+      const body = encodeURIComponent(`Name: ${data.get('name')}\nEmail: ${data.get('email')}\n\n${data.get('message')}`);
+      window.location.href = `mailto:ayushktq146@gmail.com?subject=${subject}&body=${body}`;
+    });
+  </script>
+</body>
+
+</html>
